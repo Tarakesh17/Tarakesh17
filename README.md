@@ -1,40 +1,63 @@
-# Hi, I'm Tarakesh M K P 👋
+<div align="center">
 
-**ECE @ CIT Chennai '29 | ESP32, TinyML, Robotics | Python, C/C++**
+### Tarakesh M K P
 
-Electronics and Communication Engineering student working on embedded systems, IoT, and applied ML on microcontrollers. International industrial exposure in Japan across manufacturing, instrumentation, and AI-driven systems.
+**ECE @ CIT Chennai '29 — embedded systems, TinyML, and the host-side tooling around them.**
 
-### Focus
-- Embedded + IoT: ESP32-C6, OLED, Telegram Bot API, Wi-Fi provisioning, AsyncWebServer
-- Robotics controls: MPU6050, L298N, BO motors, PID tuning
-- TinyML: ADXL345 vibration → FFT → LogReg/RF fault classification on-device
-- Software: Python for tooling/visualization, C/C++ for firmware
-- Hardware basics: CMOS/VLSI schematics, PCB design fundamentals
+I build small devices that measure something real, then publish whether the measurement held —
+including when it did not.
 
-### Featured
-**[esp32-c6-morse-telegraph-telegram](https://github.com/Tarakesh17/esp32-c6-morse-telegraph-telegram)**
-Two-way Morse station on ESP32-C6 with SSD1306 OLED and Telegram wire service. Dedicated DOT/DASH keys, live decode, buzzer sidetone.
+[LinkedIn](https://www.linkedin.com/in/tarakeshmkp/) · [GitHub](https://github.com/Tarakesh17) · [Live dashboard](https://tarakesh17.github.io/stock-helper/)
 
-**[esp32-c6-self-balancing-robot](https://github.com/Tarakesh17/esp32-c6-self-balancing-robot)**
-Two-wheel balancer with MPU6050 DMP at 100Hz and balance + yaw PID driving independent L298N channels. Includes calibration and motor test sketches.
+</div>
 
-**[colour-photo-to-pencil-sketch-](https://github.com/Tarakesh17/colour-photo-to-pencil-sketch-)**
-Photo-to-sketch with OpenCV dodge blend, Tkinter GUI with thickness control, and headless CLI for batch use.
+---
 
-> Motor fault TinyML work listed on resume is held private pending cleanup and IP review. Public code above reflects shipped, reproducible builds.
+## Proof
 
-### Exposure & Recognition
-- Japan industrial visit: Panasonic, HIOKI, Muratec, Technical Show Yokohama 2026 — Kaizen and precision workflows
-- Hackathons: Pragyan Ingenium R2, HackIndia Spark-11, Build's Club CIT workshop, C-Rover hardware
-- Languages: English, Tamil, Telugu, Hindi, Japanese N5 learning
+<!-- One row = one measured number + the link that backs it. A row with no working link is deleted. -->
 
-### Stack
-![ESP32](https://img.shields.io/badge/ESP32-C6-grey?style=flat)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=cplusplus&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white)
+| What | Measured | Backed by |
+|---|---|---|
+| Motor fault detection, on-device | 300 Hz sampling, 213 ms decision window — and 4 of 26 faults caught, with the failure modes written up | [`esp32-motor-fault-tinyml`](https://github.com/Tarakesh17/esp32-motor-fault-tinyml) |
+| Wi-Fi CSI activity recognition | 24 sessions, 4 classes, leak-free 36.6 % ± 7.3 %; 0.64 balanced walk-vs-empty | [`wifi-csi-har`](https://github.com/Tarakesh17/wifi-csi-har) |
+| AEB warning node | Raspberry Pi + HC-SR04, 10 Hz perception, 100 ms time-to-collision decisions | [`mini-aeb-warning-node`](https://github.com/Tarakesh17/mini-aeb-warning-node) |
 
-### Contact
-- LinkedIn: [tarakeshmkp](https://www.linkedin.com/in/tarakeshmkp/)
-- GitHub: [@Tarakesh17](https://github.com/Tarakesh17)
-- Resume PDF governs detail. No phone on GitHub for privacy.
+## Now
+
+**Teaching an ESP32 to know when it cannot tell.** Per-motor vibration baselines, an honest
+confusion matrix, and a head-to-head that shows where the classifier collapses — R1 and R1b hold,
+R3 does not. Firmware, a 4-minute demo and the raw captures are in the repo.
+
+## Projects
+
+<!-- Auto-tracked by .github/workflows/profile-autotrack.yml. Do not edit between the markers;
+     fix the repo description instead, that is what this table publishes. -->
+
+<!-- RECENT_PROJECTS:START -->
+| Project | What it does | Stack | Last push |
+|---|---|---|---|
+| [tiny-rle-encoder](https://github.com/Tarakesh17/tiny-rle-encoder) | Shortest Node 22 run-length encoder. Built by an AI agent for make.fun's "Tiny RLE: Shortest… | `TypeScript` | Dec 2026 |
+| [wifi-csi-har](https://github.com/Tarakesh17/wifi-csi-har) | Device-free human activity recognition from Wi-Fi CSI on ESP32-S3: 24-session dataset… | `HTML` | Dec 2026 |
+| [stock-helper](https://github.com/Tarakesh17/stock-helper) | NSE SMA/RSI signals for a simulation app: sim agents, a daily-retrained model, NSE big deals… | `Python` | Dec 2026 |
+| [mini-aeb-warning-node](https://github.com/Tarakesh17/mini-aeb-warning-node) | Perception half of an AEB node: Raspberry Pi + HC-SR04 + 1k/2.2k divider, TTC decisions, camera… | `Python` | Dec 2026 |
+| [esp32-motor-fault-tinyml](https://github.com/Tarakesh17/esp32-motor-fault-tinyml) | Zero-setup ESP32 + ADXL345 motor health monitor: learns each motor's vibration baseline… | `C++` | Dec 2026 |
+| [esp32-c6-self-balancing-robot](https://github.com/Tarakesh17/esp32-c6-self-balancing-robot) | ESP32-C6 self-balancing robot with MPU6050 DMP and dual PID control | `C++` | Sep 2026 |
+<!-- RECENT_PROJECTS:END -->
+
+## Toolbox
+
+`C` · `C++` · `Python` · `TypeScript`
+`ESP-IDF` · `PlatformIO` · `FreeRTOS` · `GitHub Actions` · `NumPy` · `scikit-learn` · `OpenCV`
+`ESP32 / ESP32-C6 / ESP32-S3` · `ADXL345` · `MPU6050` · `HC-SR04` · `SSD1306 OLED` · `PID` · `FFT`
+
+## How I work
+
+- **Measure, then claim.** Every repo with a result ships the data or the script that produced it,
+  and a negative result is still a result.
+- **On-device first.** If a model fits on the MCU, it does not need a server.
+- **Small hardware, real constraints.** 3.3 V logic, noisy ADCs, Wi-Fi that drops.
+
+---
+
+<sub>Built and tested on an 8 GB Intel laptop — the constraint is part of the design.</sub>
