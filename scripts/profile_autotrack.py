@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the profile README project table from the GitHub API.
+"""Rewrite the profile README project list from the GitHub API.
 
 Only repos that pass the quality filter are published, so the profile never shows a
 placeholder description. Everything skipped is reported with the `gh repo edit` command
@@ -29,6 +29,7 @@ import sys
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 START = "<!-- RECENT_PROJECTS:START -->"
 END = "<!-- RECENT_PROJECTS:END -->"
@@ -61,11 +62,13 @@ def clean(text: str) -> str:
     return text
 
 
-def why_skip(repo: dict, me: str, cutoff: datetime) -> str | None:
+def why_skip(repo: dict, me: str, cutoff: datetime, listed: set[str]) -> str | None:
     name = repo["name"]
     desc = (repo.get("description") or "").strip()
     if name.lower() == me.lower():
         return "the profile repo itself"
+    if name in listed:
+        return "already written up by hand above"
     if repo.get("fork"):
         return "fork"
     if repo.get("archived"):
@@ -81,20 +84,19 @@ def why_skip(repo: dict, me: str, cutoff: datetime) -> str | None:
 
 
 def render(repos: list[dict]) -> str:
+    """A list, not a table: GitHub tables squeeze to one word per line on a phone, while a list
+    with an indented metadata line stays readable at 360 px and scannable at 1000 px."""
     if not repos:
-        return "_No described repositories in the window — write a description and this fills in._"
-    rows = [
-        "| Project | What it does | Stack | Last push |",
-        "|---|---|---|---|",
-    ]
+        return "_No described repositories yet — write a description and this fills in._"
+    out = []
     for r in repos:
         lang = r.get("language") or "—"
         pushed = datetime.fromisoformat(r["pushed_at"].replace("Z", "+00:00"))
-        rows.append(
-            f'| [{r["name"]}]({r["html_url"]}) | {clean(r["description"])} '
-            f"| `{lang}` | {pushed.strftime('%b %Y')} |"
+        out.append(
+            f'- **[{r["name"]}]({r["html_url"]})** — {clean(r["description"])}  \n'
+            f'  `{lang}` · {pushed.strftime("%b %Y")}'
         )
-    return "\n".join(rows)
+    return "\n".join(out)
 
 
 def main() -> int:
@@ -103,6 +105,7 @@ def main() -> int:
     ap.add_argument("--readme", default="README.md")
     ap.add_argument("--limit", type=int, default=6, help="rows to publish (default 6)")
     ap.add_argument("--days", type=int, default=400, help="ignore repos idle longer than this")
+    ap.add_argument("--config", help="JSON with a `skip` list of repos already written up by hand")
     ap.add_argument("--check", action="store_true", help="exit 1 if the table is stale")
     args = ap.parse_args()
 
@@ -125,10 +128,18 @@ def main() -> int:
         print(f"error: GitHub API: {exc}", file=sys.stderr)
         return 2
 
+    listed: set[str] = set()
+    if args.config:
+        try:
+            listed = set(json.loads(Path(args.config).read_text(encoding="utf-8")).get("skip") or [])
+        except (OSError, ValueError) as exc:
+            print(f"error: {args.config}: {exc}", file=sys.stderr)
+            return 2
+
     cutoff = datetime.now(timezone.utc) - timedelta(days=args.days)
     kept, skipped, extra = [], [], 0
     for repo in repos:
-        reason = why_skip(repo, args.user, cutoff)
+        reason = why_skip(repo, args.user, cutoff, listed)
         if reason:
             skipped.append((repo["name"], reason))
         elif len(kept) < args.limit:
@@ -151,7 +162,8 @@ def main() -> int:
     print(f"wrote {args.readme}: {len(kept)} published, {len(skipped)} skipped, {extra} beyond --limit")
 
     for name, reason in skipped:
-        if reason in {"the profile repo itself", "fork", "archived"}:
+        if reason in {"the profile repo itself", "fork", "archived",
+                      "already written up by hand above"}:
             continue
         print(f'  skip {name}: {reason}\n    gh repo edit {args.user}/{name} --description "..."')
     return 0

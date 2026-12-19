@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="How the work fits together: sense, decide, prove">
+  <rect width="640" height="420" fill="#0b1220"/>
+  <g>
+    <rect x="24" y="36" width="592" height="104" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="24" y="36" width="6" height="104" rx="3" fill="#38bdf8" opacity="0.95"/>
+    <text x="58" y="82" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, Menlo, monospace" font-size="28" font-weight="700" letter-spacing="3" fill="#e6edf3">SENSE</text>
+    <text x="58" y="116" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#94a3b8">ADXL345, HC-SR04, MPU6050 at 300 Hz</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.7">
+    <path d="M320 147v16"/>
+    <path d="M313 159l7 7 7-7" fill="#38bdf8" stroke="none"/>
+  </g>
+  <g>
+    <rect x="24" y="170" width="592" height="104" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="24" y="170" width="6" height="104" rx="3" fill="#38bdf8" opacity="0.6"/>
+    <text x="58" y="216" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, Menlo, monospace" font-size="28" font-weight="700" letter-spacing="3" fill="#e6edf3">DECIDE</text>
+    <text x="58" y="250" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#94a3b8">128-sample windows, inference on the ESP32</text>
+  </g>
+  <g stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.7">
+    <path d="M320 281v16"/>
+    <path d="M313 293l7 7 7-7" fill="#38bdf8" stroke="none"/>
+  </g>
+  <g>
+    <rect x="24" y="304" width="592" height="104" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="24" y="304" width="6" height="104" rx="3" fill="#38bdf8" opacity="0.35"/>
+    <text x="58" y="350" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, Menlo, monospace" font-size="28" font-weight="700" letter-spacing="3" fill="#e6edf3">PROVE</text>
+    <text x="58" y="384" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" fill="#94a3b8">dataset, confusion matrix, reproducible scripts</text>
+  </g>
+</svg>
